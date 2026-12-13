@@ -1,0 +1,15 @@
+'use strict';
+const assert=require('node:assert/strict');const {deadlines,scope,parseUTC,controls}=require('./core');
+assert.equal(deadlines('vulnerability','2026-12-13T10:00','2026-12-15T10:00').earlyWarning,'2026-12-14T10:00:00.000Z');
+assert.equal(deadlines('vulnerability','2026-12-13T10:00','2026-12-15T10:00').notification,'2026-12-16T10:00:00.000Z');
+assert.equal(deadlines('vulnerability','2026-12-13T10:00','2026-12-15T10:00').finalReport,'2026-12-29T10:00:00.000Z');
+assert.equal(deadlines('incident','2027-01-30T10:00','2027-01-31T10:00').finalReport,'2027-02-28T10:00:00.000Z');
+assert.equal(deadlines('incident','2028-01-30T10:00','2028-01-31T10:00').finalReport,'2028-02-29T10:00:00.000Z');
+assert.equal(deadlines('incident','2027-01-30T10:00','').finalReport,null);
+assert.throws(()=>parseUTC('2027-02-30T10:00'));
+assert.throws(()=>deadlines('incident','2027-01-30T10:00','2027-01-29T10:00'));
+assert.match(scope('steward','no','yes','no'),/Article 24/);
+assert.match(scope('manufacturer','yes','yes','no'),/Potential manufacturer/);
+assert.match(scope('importer','yes','yes','no'),/Article 19/);
+assert.equal(new Set(controls.map(c=>c[0])).size,controls.length);
+console.log('12 assertions passed');
