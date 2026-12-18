@@ -11,3 +11,9 @@ $('export').onclick=()=>{const all=data();if(all.some(x=>x.status==='na'&&!x.evi
 $('print').onclick=()=>window.print();$('reset').onclick=()=>{if(!confirm('Clear checklist answers and evidence?'))return;for(const [id] of CRA.controls){$('status-'+id).value='unreviewed';$('note-'+id).value='';}$('product').value='';update();};
 $('event').onchange=()=>{$('anchorLabel').textContent=$('event').value==='incident'?'Actual 72-hour notification submission (UTC, optional)':'Corrective or mitigating measure available (UTC, optional)';$('anchor').value='';$('dates').textContent='Enter the awareness time and calculate again.';};
 $('calculate').onclick=()=>{try{const d=CRA.deadlines($('event').value,$('aware').value,$('anchor').value);$('dates').textContent=`Early warning: ${d.earlyWarning}\nMain notification: ${d.notification}\nFinal report: ${d.finalReport||'Enter the relevant anchor time to calculate.'}\nAll times UTC. Verify the dates and notify without undue delay.`;}catch(e){$('dates').textContent=e.message;}};update();showScope();
+
+for (const id of ['aware', 'anchor']) {
+  $(id).addEventListener('input', () => {
+    $('dates').textContent = 'Time changed. Calculate planning dates again.';
+  });
+}

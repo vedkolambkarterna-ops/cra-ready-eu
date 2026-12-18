@@ -15,9 +15,14 @@ Open `index.html` in a browser. No server, account, API key, installation or int
 
 ```sh
 node test-core.js
+node --test test-planner.js
 ```
 
 The core is covered by 12 assertions. Browser UI, accessibility and legal interpretation have not undergone independent audits. The planner is not a reporting system. In unusual timing scenarios (including a final-report anchor preceding awareness), consult the appropriate experts rather than relying on the calculator. Notify without undue delay.
+
+## Try the planner
+
+Select **Severe product-security incident**. Enter 30 January 2027 at 10:00 UTC for awareness and 31 January 2027 at 10:00 UTC for submission. Select **Calculate planning dates**. The final report field should show `2027-02-28T10:00:00.000Z`. Edit either time and the previous result clears until you calculate again.
 
 ## Key dates
 
