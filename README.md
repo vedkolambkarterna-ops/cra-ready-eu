@@ -24,6 +24,30 @@ The core is covered by 12 assertions. Browser UI, accessibility and legal interp
 
 Select **Severe product-security incident**. Enter 30 January 2027 at 10:00 UTC for awareness and 31 January 2027 at 10:00 UTC for submission. Select **Calculate planning dates**. The final report field should show `2027-02-28T10:00:00.000Z`. Edit either time and the previous result clears until you calculate again.
 
+## Check leap-year handling
+
+Compare the calculator’s output for two January submissions. The final report date lands on the last day of February in each year, preserving the UTC time. This checks calendar arithmetic only.
+
+Run from the repository root in Bash or Zsh.
+
+```sh
+node <<'JS'
+const { deadlines } = require('./core')
+for (const year of [2027, 2028]) {
+  const aware = year + '-01-30T10:00'
+  const submitted = year + '-01-31T10:00'
+  console.log(deadlines('incident', aware, submitted).finalReport)
+}
+JS
+```
+
+Expected output
+
+```text
+2027-02-28T10:00:00.000Z
+2028-02-29T10:00:00.000Z
+```
+
 ## Key dates
 
 - 11 June 2026: Chapter IV provisions apply.
