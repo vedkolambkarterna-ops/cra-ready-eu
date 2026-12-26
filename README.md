@@ -2,6 +2,19 @@
 
 An independent, local-first public-interest toolkit for preparing for the EU Cyber Resilience Act (Regulation (EU) 2024/2847). Designed for product security teams, software developers and SMEs. Not an official EU resource, a legal opinion, or a certification service.
 
+## Try a sample review
+
+[Open the live planner](https://vedkolambkarterna-ops.github.io/cra-ready-eu/). Use a fictional product such as Demo Sensor 1.0. Mark the risk assessment as reviewed and add “Sample risk register, revision 1” as evidence. Leave the other items untouched.
+
+The progress display should show one reviewed item out of fourteen. Export the evidence plan and check that the item with ID `risk` contains your note. The other items still need review.
+
+```mermaid
+flowchart TD
+    A["Scope answers"] --> B["Planning note"]
+    B --> C["Checklist and evidence"]
+    C --> D["Local JSON download"]
+```
+
 ## Use it
 
 Open `index.html` in a browser. No server, account, API key, installation or internet connection is required to use the toolkit. Official reference links require internet access. Inputs live in the current page; download an evidence plan before closing. Do not enter confidential vulnerability details in shared files.
